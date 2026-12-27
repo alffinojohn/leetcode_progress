@@ -1,6 +1,5 @@
 class Solution:
     def letterCombinations(self, digits: str) -> list[str]:
-
         phone = {
             2 : 'abc',
             3 : 'def',
@@ -13,23 +12,16 @@ class Solution:
         }
 
         res = []
-        i = 0
-        curr = ""
 
-        def backtrack (i, curr):
+
+        def backtracking(i, curr):
             if i == len(digits):
                 res.append(curr)
                 return
 
             for letter in phone[int(digits[i])]:
-                backtrack(i+1, curr + letter)
-
-
-        backtrack(0,'')
-        return res
-
-
-
-
+                backtracking(i+1, curr + letter)
 
         
+        backtracking(0, "")
+        return res     
