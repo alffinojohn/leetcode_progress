@@ -19,8 +19,8 @@ class Solution:
                 return
 
             for letter in phone[int(digits[i])]:
-                back(i+1, curr+letter)
-        
+                back(i+1, curr + letter)
+
+
         back(0, "")
         return res
- 
