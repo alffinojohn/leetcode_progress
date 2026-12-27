@@ -2,7 +2,7 @@ class Solution:
     def subsets(self, nums: List[int]) -> List[List[int]]:
         res = []
 
-        def back(i, curr):
+        def back(i,curr):
             res.append(curr)
 
             for j in range(i, len(nums)):
@@ -10,4 +10,6 @@ class Solution:
 
         back(0, [])
         return res
+
+
         
