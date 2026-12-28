@@ -11,10 +11,12 @@ class Solution:
                 return
 
             for j in range(i, len(candidates)):
-                back(j, curr + [candidates[j]], total + candidates[j])
+                back(j, curr + [candidates[j]], total +candidates[j] )
 
+        
         back(0, [], 0)
         return res
 
-            
+        
+
         
