@@ -1,44 +1,49 @@
 class Solution:
     def exist(self, board: list[list[str]], word: str) -> bool:
-        row = len(board)
-        col = len(board[0])
         visited = set()
-        
-        def dfs(r,c, i):
-            if r >= row or r < 0 or c >= col or c < 0:
-                return False
+        rows = len(board)
+        cols = len(board[0])
 
-            if (r,c) in visited:
-                return False
-
-            if board[r][c] != word[i]:
-                return False
-
-            if i+1 == len(word):
+        def back(i, j, num):
+            if num == len(word):
                 return True
 
-            visited.add((r,c))
+            if i < 0 or i >= rows:
+                return False
 
-            res =  (
-                dfs(r+1, c, i+1) or
-                dfs(r-1, c, i+1) or
-                dfs(r, c+1, i+1) or
-                dfs(r, c-1, i+1)
+            if j < 0 or j >= cols:
+                return False
+
+            if (i,j) in visited:
+                return False
+
+            if board[i][j] != word[num]:
+                return False
+
+            visited.add((i,j))
+            num += 1
+
+            found =  (
+                back(i+1,j,num) or
+                back(i-1,j,num) or
+                back(i,j+1,num) or
+                back(i,j-1,num)                
             )
 
-            visited.remove((r,c))
+            visited.remove((i,j))
+            return found
 
-            return res
-
-        for i in range(row):
-            for j in range(col):
-                if board[i][j] == word[0]:
-                    if dfs(i,j,0):
+        for r in range(rows):
+            for c in range(cols):
+                if board[r][c] == word[0]:
+                    if back(r,c, 0):
                         return True
 
         return False
 
 
-        
+            
 
             
+
+        
