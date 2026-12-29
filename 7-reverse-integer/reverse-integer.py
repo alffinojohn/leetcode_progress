@@ -6,7 +6,7 @@ class Solution:
         reverseInt = 0
 
         while x > 0:
-            if reverseInt > maxInt//10:
+            if reverseInt * 10> maxInt:
                 return 0
 
             reverseInt = reverseInt * 10 + (x % 10)
