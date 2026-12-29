@@ -7,7 +7,7 @@ class Solution:
         board = [['.'] * n for _ in range(n)]
 
 
-        def back(i, board):
+        def back(i):
             if i == n:
                 res.append(["".join(row) for row in board])
                 return
@@ -21,7 +21,7 @@ class Solution:
                 negdia.add(i-j)
                 board[i][j] = 'Q'
 
-                back(i+1, board)
+                back(i+1)
             
 
                 cols.remove(j)
@@ -30,7 +30,7 @@ class Solution:
                 board[i][j] = '.'
 
 
-        back(0, board)
+        back(0)
         return res
 
 
