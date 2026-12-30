@@ -12,10 +12,10 @@ class Solution:
                 segment = s[i:j+1]
 
                 if len(segment) > 1 and segment[0] == '0':
-                    continue
+                    break
                 
                 if int(segment) > 255:
-                    continue
+                    break
 
                 dfs(j+1, curr + [segment])
 
