@@ -17,12 +17,11 @@ class Solution:
             if i == len(digits):
                 res.append(curr)
                 return
-            
+
             for letter in phone[int(digits[i])]:
                 back(i+1, curr + letter)
 
 
         back(0, '')
         return res
-
 
