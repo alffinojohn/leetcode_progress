@@ -1,18 +1,19 @@
 class Solution:
     def maxSubArray(self, nums: list[int]) -> int:
-        max_total = nums[0]
+        l = 0
         total = 0
+        maxSum = nums[0]
 
-        for i in range(len(nums)):
+        while l < len(nums):
             if total < 0:
-                total = nums[i]
-            else:
-                total += nums[i]
+                total = 0
 
-            max_total = max(max_total, total)
+            total += nums[l]
+            maxSum = max(maxSum, total)
+            l += 1
 
-        return max_total
+        return maxSum
 
-            
 
+        
         
