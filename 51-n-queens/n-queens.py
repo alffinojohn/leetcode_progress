@@ -4,38 +4,36 @@ class Solution:
         cols = set()
         posdia = set()
         negdia = set()
-        board = [['.'] * n for _ in range(n)]
+        board = [['.']*n for _ in range(n)]
 
-
-        def back(i):
+        def dfs(i):
             if i == n:
-                res.append(["".join(row) for row in board])
+                res.append([''.join(row) for row in board])
                 return
 
             for j in range(n):
                 if j in cols or i+j in posdia or i-j in negdia:
                     continue
+                
 
                 cols.add(j)
                 posdia.add(i+j)
                 negdia.add(i-j)
-                board[i][j] = 'Q'
-
-                back(i+1)
-            
+                board[i][j] = "Q"
+                dfs(i+1)
 
                 cols.remove(j)
                 posdia.remove(i+j)
                 negdia.remove(i-j)
-                board[i][j] = '.'
+                board[i][j] = "."
 
 
-        back(0)
+        dfs(0)
         return res
 
 
 
-            
 
-            
+
+
         
