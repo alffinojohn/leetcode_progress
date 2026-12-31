@@ -2,25 +2,30 @@ class Solution:
     def reverse(self, x: int) -> int:
         sign = -1 if x < 0 else 1
         x = abs(x)
-        maxInt = 2**31 -1
-        reverseInt = 0
+        rev = 0
+        maxInt = 2**31 - 1
+        minInt = -2**31
+        
 
         while x > 0:
-            if reverseInt * 10> maxInt:
+            if rev > maxInt // 10:
                 return 0
 
-            reverseInt = reverseInt * 10 + (x % 10)
+            rev = rev * 10 + (x % 10)
+
             x //= 10
 
-        
-        reverseInt *= sign
-        if reverseInt < (-2**31) or reverseInt > maxInt:
-            return 0
+        rev *= sign
 
-        return reverseInt
+        if rev > maxInt or rev < minInt:
+            return 0
+        return rev
+
+
+
             
 
-
-
+            
+            
 
         
