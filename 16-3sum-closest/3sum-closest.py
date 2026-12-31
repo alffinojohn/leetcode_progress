@@ -21,7 +21,7 @@ class Solution:
                 else:
                     l += 1
 
-        return minClosest
+        return minClosest if minClosest != float('-inf') else -1
 
 
 
